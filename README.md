@@ -1,323 +1,199 @@
-# OpenCart Automation Framework
+<div align="center">
+
+# Selenium Java OpenCart Automation Framework
+
+**Reusable UI test automation for OpenCart, built with Java, Selenium WebDriver and TestNG.**
+
+![Selenium](https://img.shields.io/badge/Selenium-WebDriver-43B02A?style=flat-square&logo=selenium)
+![TestNG](https://img.shields.io/badge/TestNG-Test_Runner-FF6C37?style=flat-square)
+![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=flat-square&logo=apachemaven)
+![Docker](https://img.shields.io/badge/Docker-Selenium_Grid-2496ED?style=flat-square&logo=docker)
+
+</div>
 
 ## Project Overview
 
-This project is a Hybrid Test Automation Framework developed using **Java**, **Selenium WebDriver 4**, and **TestNG** for automating the OpenCart E-Commerce application.
+This repository contains a Java-based Selenium automation framework for validating key workflows in the OpenCart e-commerce application.
 
-The framework follows enterprise-level automation standards using the **Page Object Model (POM)** design pattern and is built with scalability, maintainability, reusability, and parallel execution in mind.
+The framework is organized around reusable page objects, shared test setup, configurable browser execution and TestNG-based test management. It demonstrates practical framework engineering concepts such as maintainability, test reusability, parallel execution, data-driven testing and execution diagnostics.
 
-It supports Local and Docker Selenium Grid execution, detailed reporting, cross-browser testing, data-driven testing, retry mechanism, logging, and CI/CD integration.
+Application under test: [OpenCart Demo](https://tutorialsninja.com/demo/)
 
----
+## Framework Capabilities
 
-# Technology Stack
+| Category | Capability |
+|---|---|
+| Framework design | Hybrid automation framework using Page Object Model |
+| Page interaction | Page Factory and reusable page/base-page methods |
+| Browser management | Centralized driver setup and teardown |
+| Thread safety | ThreadLocal-based WebDriver management |
+| Browser execution | Local execution; Docker Grid configuration is part of the project setup |
+| Browser coverage | Chrome and Firefox; Edge support is described as framework-ready |
+| Test organization | TestNG suites, groups, priorities and XML-based execution |
+| Synchronization | Explicit waits and reusable wait utilities |
+| Test data | Excel-driven data using Apache POI and data providers |
+| Failure handling | Retry Analyzer/listener and screenshot utility |
+| Reporting | ExtentReports, Allure and TestNG output |
+| Logging | Log4j2 console and file logging |
+| Build | Maven dependency and test execution management |
 
-- Java 21
+## Architecture
+
+```text
+                 Maven / TestNG
+                       |
+                 TestNG XML Suite
+                       |
+                  Test Classes
+                       |
+                 Base Test Layer
+                       |
+                   Page Objects
+                (Page Factory / POM)
+                       |
+               Reusable Utilities
+          /          |           \
+       Waits      Excel Data   Screenshots
+                       |
+                 Driver Manager
+              ThreadLocal<WebDriver>
+                       |
+              Browser / Remote Grid
+```
+
+### Design approach
+
+- **Page Object Model:** separates locators and page operations from test logic.
+- **Base test layer:** centralizes common browser lifecycle and test initialization.
+- **ThreadLocal WebDriver:** provides an isolated driver reference per parallel execution thread.
+- **TestNG:** organizes tests into suites and groups and supports parameterized execution.
+- **Utilities:** centralizes waits, Excel access, screenshots and retry behavior.
+
+## Technology Stack
+
+- Java
 - Selenium WebDriver 4
 - TestNG
 - Maven
-- Page Object Model (POM)
-- Docker Selenium Grid
-- Extent Reports
+- Page Object Model / Page Factory
+- Apache POI
+- ExtentReports
 - Allure Reports
 - Log4j2
-- Apache POI (Excel)
-- Apache Commons IO
-- Apache Commons Lang
-- Git
-- GitHub
-- Jenkins
-- WebDriverManager
+- Docker Selenium Grid configuration
+- Git and GitHub
 
----
+> The existing README mentions Java 21. Confirm the configured JDK against your local `pom.xml` before changing the Java badge or build requirement, because the repository root POM was not available during this documentation review.
 
-# Framework Features
+## Project Structure
 
-### Framework Architecture
-
-- Hybrid Automation Framework
-- Page Object Model (POM)
-- Object Repository using Page Factory
-- Reusable Base Page
-- Reusable Base Test
-- Thread Safe Framework using ThreadLocal
-- Modular & Scalable Design
-- Clean Code Architecture
-
----
-
-### Browser Execution
-
-- Local Execution
-- Docker Selenium Grid Execution
-- Cross Browser Testing
-  - Chrome
-  - Firefox
-  - Edge (Framework Ready)
-- Parallel Test Execution
-- Browser Selection using TestNG Parameters
-
----
-
-### Test Execution
-
-- Smoke Testing
-- Sanity Testing
-- Regression Testing
-- TestNG Groups
-- Retry Failed Test Cases
-- Priority Based Execution
-- Suite Based Execution
-- XML Driven Test Execution
-
----
-
-### Synchronization
-
-- Explicit Waits
-- Custom Wait Utilities
-- Element Visibility Wait
-- Clickable Wait
-- Page Load Wait
-- JavaScript Ready State Validation
-
----
-
-### Reporting
-
-- Extent HTML Reports
-- Allure Reports
-- TestNG Reports
-- Automatic Report Generation
-- Automatic Screenshot Capture on Failure
-- Timestamp Based Reports
-
----
-
-### Logging
-
-- Log4j2 Logging
-- Console Logging
-- File Logging
-- Detailed Execution Logs
-
----
-
-### Data Driven Testing
-
-- Excel Driven Test Data
-- Apache POI
-- Reusable Data Providers
-- External Test Data Support
-
----
-
-### Configuration Management
-
-- External Configuration using config.properties
-- Environment Configuration
-- Browser Configuration
-- URL Configuration
-
----
-
-### Utilities
-
-- Screenshot Utility
-- Retry Analyzer
-- Retry Listener
-- JavaScript Utility
-- Excel Utility
-- Common Utility Methods
-
----
-
-### Build & Dependency Management
-
-- Maven Build Management
-- Dependency Management
-- Surefire Plugin
-- Clean Project Structure
-
----
-
-### Version Control
-
-- Git
-- GitHub
-- Branch Ready Structure
-
----
-
-### CI/CD Ready
-
-- Jenkins Integration
-- Parameterized Build Ready
-- Scheduled Execution Ready
-
----
-
-# Project Structure
-
-```
-OpenCartAutomationFramework
-│
-├── src
-│   ├── main
-│   │   ├── pageObjects
-│   │   └── utilities
-│   │
-│   └── test
-│       ├── testBase
-│       ├── testCases
-│       ├── listeners
-│       ├── utilities
-│       ├── resources
-│       └── testData
-│
-├── reports
-├── screenshots
-├── logs
-├── test-output
-├── allure-results
-├── allure-report
+```text
+OpenCartAutomationFramework/
+├── src/
+│   ├── main/
+│   │   ├── pageObjects/
+│   │   └── utilities/
+│   └── test/
+│       ├── testBase/
+│       ├── testCases/
+│       ├── listeners/
+│       ├── utilities/
+│       ├── resources/
+│       └── testData/
+├── docs/
+│   ├── FrameworkArchitecture.png
+│   ├── ExecutionFlow.png
+│   └── DockerSetup.md
+├── reports/          # Generated output
+├── screenshots/
+├── logs/
 ├── pom.xml
 ├── testng.xml
 └── README.md
 ```
 
----
+## Current Automated Scenarios
 
-# Current Automated Test Scenarios
+| Module | Scenario coverage |
+|---|---|
+| Account | User registration and registration validation |
+| Login | Valid login and invalid-login validation |
 
-### Account Module
+Additional modules and end-to-end scenarios can be added as the framework evolves.
 
-- User Registration
-- Registration Validation
+## Getting Started
 
-### Login Module
+### Prerequisites
 
-- Valid Login
-- Invalid Login Validation
+- JDK compatible with the project configuration
+- Apache Maven
+- Chrome and/or Firefox
+- Docker Desktop for remote Grid execution
+- Git
 
-More modules and end-to-end scenarios will be added continuously.
+```bash
+java -version
+mvn -version
+git clone https://github.com/Danish1029/Selenium-Java-OpenCart-Framework.git
+cd Selenium-Java-OpenCart-Framework
+```
 
----
-
-# Test Execution
-
-## Local Execution
+### Run the configured suite
 
 ```bash
 mvn clean test
 ```
 
----
-
-## Execute Specific TestNG Suite
+If the suite is selected through a TestNG XML file, use the suite property configured in the current POM:
 
 ```bash
 mvn clean test -DsuiteXmlFile=testng.xml
 ```
 
----
+Confirm the exact property name and suite filename in your local Maven Surefire configuration before using a custom command.
 
-## Docker Selenium Grid Execution
+## Reporting and Diagnostics
 
-### Start Docker Desktop
+The framework is configured to integrate with:
 
-Start Docker Desktop before execution.
+- Extent HTML reports
+- Allure results/reports
+- TestNG execution output
+- Log4j2 execution logs
+- Failure screenshots
 
-### Start Selenium Hub
+Generated artifacts and their locations depend on the active report/listener configuration.
 
-```bash
-docker start selenium-hub
-```
+## Current Status
 
-### Start Chrome Node
+### Implemented framework areas
 
-```bash
-docker start chrome-node
-```
+- Selenium and TestNG automation foundation
+- Page Object Model / Page Factory structure
+- Shared base test and utility layers
+- ThreadLocal-based browser management
+- TestNG suite and group organization
+- Explicit wait utilities
+- Excel-based data-driven testing
+- Retry and screenshot utilities
+- ExtentReports, Allure and Log4j2 integration
 
-### Start Firefox Node
+### Planned or future enhancements
 
-```bash
-docker start firefox-node
-```
+These are roadmap items, not claims of completed implementation:
 
-### Execute Tests
+- Jenkins pipeline and scheduled builds
+- GitHub Actions workflow
+- Email report distribution
+- REST Assured API automation
+- Database validation
+- BrowserStack and LambdaTest execution
+- Appium mobile automation
+- AI-assisted test analysis
+- JMeter performance testing
 
-```bash
-mvn clean test
-```
+## Author
 
----
+**Danish Akhtar Ansari** · Automation Test Engineer
 
-# Reporting
-
-After execution, the framework automatically generates:
-
-- Extent HTML Report
-- Allure Report
-- TestNG Report
-- Log File
-- Failure Screenshots
-
----
-
-# Framework Highlights
-
-- Enterprise Level Automation Framework
-- Thread Safe Parallel Execution
-- Reusable Components
-- Easy Maintenance
-- Highly Scalable Architecture
-- CI/CD Ready
-- Docker Ready
-- Interview Ready Project
-
----
-
-# Future Enhancements
-
-- Jenkins Pipeline
-- GitHub Actions CI
-- Email Report Integration
-- REST Assured API Automation
-- Database Validation
-- BrowserStack Integration
-- LambdaTest Integration
-- AI Assisted Test Execution
-- Performance Testing (JMeter)
-- Mobile Automation (Appium)
-
----
-README.md
-LICENSE
-.gitignore
-pom.xml
-
-docs/
-    FrameworkArchitecture.png
-    ExecutionFlow.png
-    DockerSetup.md
-
-reports/        (ignored)
-logs/           (ignored)
-
-screenshots/
-    HomePage.png
-    ExtentReport.png
-    AllureReport.png
-# Author
-
-**Danish**
-
-Senior Test Engineer
-
-Automation Test Engineer
-
-Java | Selenium | TestNG | Maven | Docker | Jenkins | REST Assured | Appium
-
----
+[GitHub](https://github.com/Danish1029) · [LinkedIn](https://www.linkedin.com/in/danish-akhtar-ansari-mob917004033922/)
